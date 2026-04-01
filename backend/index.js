@@ -28,9 +28,11 @@ async function recalculateRanks() {
   const students = await Student.find().sort({ totalMarks: -1 });
 
   let rank = 1;
+  let temp = 1;
   for (let i = 0; i < students.length; i++) {
     if (i > 0 && students[i].totalMarks < students[i - 1].totalMarks) {
-      rank = i + 1;
+      temp++;
+      rank = temp;
     }
     students[i].rank = rank;
     await students[i].save();
